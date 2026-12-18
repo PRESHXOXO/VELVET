@@ -1,7 +1,7 @@
 import { initPlayer, playFromQueue, refreshPlayer } from './core/player.js';
 import { getLocalSearchSnapshot, getSearchPreview, getSearchResults, normalizeQuery } from './core/search.js';
 import { initGlobalUi, resolveTrack } from './core/ui.js';
-import { isLiked, toggleLike } from './core/state.js';
+import { state, isLiked, toggleLike } from './core/state.js';
 import { mountHomePage } from './features/home.js';
 import { renderArtistsPage } from './features/artists.js';
 import { mountLibraryPage } from './features/library.js';
@@ -636,7 +636,7 @@ function initSharedRuntime() {
   ensureLuxuryStylesheet();
   ensureNanoStylesheet();
   ensureTopbarLinks();
-  ensureFloatingPlayerShell();
+  ensureFloatingPlayerShell(); installQueue();
   initPlayer();
   initGlobalUi();
   initTopbarSearch();
@@ -676,3 +676,29 @@ export const initSharedApp = bootApp;
 
 
 
+
+
+function installQueue(){
+  const open=document.createElement('button');
+  open.id='queueToggle';
+  open.textContent='☷';
+  open.setAttribute('aria-label','Open queue');
+  document.querySelector('#playerBar .player-controls').append(open);
+  const dialog=document.createElement('dialog');
+  dialog.id='midQueue';
+  dialog.setAttribute('aria-label','Play queue');
+  document.body.append(dialog);
+  open.onclick=()=>{
+    const close=document.createElement('button');
+    close.textContent='Close queue ×';
+    close.onclick=()=>dialog.close();
+    dialog.replaceChildren(close);
+    state.queue.forEach((track,index)=>{
+      const item=document.createElement('button');
+      item.textContent=(index===state.queueIndex?'▶  ':'')+track.title+' — '+track.artist;
+      item.onclick=()=>{dialog.close(); playFromQueue([...state.queue],index)};
+      dialog.append(item);
+    });
+    dialog.showModal();
+  };
+}

@@ -1,0 +1,80 @@
+body.page-velvet{--edge:clamp(20px,4vw,100px);background:#050505!important;color:#fff9f1;font:16px/1.45 "Segoe UI",sans-serif;overflow:auto!important;height:auto!important;margin:0;padding:0}
+body.page-velvet::before,body.page-velvet::after,.page-velvet :is(.main-shell,.app-shell,.content)::before,.page-velvet :is(.main-shell,.app-shell,.content)::after{display:none!important}
+.page-velvet :is(.app-shell,.main-shell,.content),.page-velvet #pageRoot{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-width:none!important;overflow:visible!important;margin:0!important;padding:0!important;background:none!important;border:none!important;box-shadow:none!important;transform:none!important}
+body.page-velvet .content{padding:32px var(--edge) 160px!important}
+.midnav{display:flex;align-items:center;justify-content:space-between;padding:0 var(--edge);height:78px;position:relative;z-index:15}
+.midnav .logo{font:30px Georgia;letter-spacing:.21em}
+.midnav .topbar-links{all:unset!important;display:flex!important;gap:3vw!important}
+.midnav a,.midnav button{color:inherit;font:500 17px "Segoe UI",sans-serif;background:none;border:none;text-decoration:none;padding:9px 0;cursor:pointer}
+.midnav a.active,.midnav a:hover{box-shadow:0 2px #df103e}
+.midnav button{color:#ff9bab}
+.page-velvet form.topbar-search{display:none!important}
+.page-search form.topbar-search{display:flex!important;margin:24px var(--edge) 0;width:calc(100% - 2 * var(--edge));max-width:720px;position:relative;z-index:14}
+.page-home .app-shell{background:linear-gradient(transparent 48%,#050505 91%) top/100% 51vw no-repeat,url(../midnight.png) top right/100% auto no-repeat,#050505!important}
+.midhome .feature{height:clamp(320px,30vw,620px);display:flex;align-items:flex-start;justify-content:center}
+.midhome .feature{flex-direction:column}
+.midhome h1{font:italic 400 10vw/.97 Georgia,serif;letter-spacing:-.075em;margin:0 0 18px;color:#fff9ef}
+.midhome p{font-size:clamp(14px,1.35vw,24px);letter-spacing:.28em;margin:0 0 6px}
+.midhome .feature span{font-size:clamp(16px,1.3vw,24px);color:#ded5d3}
+.midhome .feature button{background:#bb0730;border:none;border-radius:40px;color:white;font:600 18px "Segoe UI";padding:14px 34px;margin-top:24px;cursor:pointer}
+.midhome section{margin:28px 0 46px}
+.midhome h2{font:600 clamp(22px,2vw,36px) "Segoe UI";margin:0 0 18px}
+.covers{display:grid;grid-auto-flow:column;grid-auto-columns:18.4%;gap:2%;overflow:auto;scrollbar-width:thin;scrollbar-color:#383438 transparent;padding-bottom:12px}
+.covers button{all:unset;display:grid;align-content:start;min-width:0;cursor:pointer}
+.covers img{width:100%;aspect-ratio:1.18;object-fit:cover;border-radius:10px;background:linear-gradient(135deg,#461020,#1b161b);margin-bottom:10px}
+.covers strong,.covers span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:18px}
+.covers span{color:#c1babd;font-size:15px}
+.covers button:is(:hover,:focus-visible),.midnav button:hover{color:#ff6481}
+.midhome button:hover img,.feature button:hover{filter:brightness(1.2)}
+.page-velvet .panel,.page-velvet .page-head,.page-velvet .hero-banner{background:transparent!important;border:0!important;box-shadow:none!important;padding:12px 0!important}
+.page-velvet .panel-kicker,.page-velvet .player-source-row,.page-velvet .player-kicker{display:none!important}
+.page-velvet .section-title{font:italic 400 clamp(34px,4vw,72px)/1.1 Georgia!important;letter-spacing:-.045em}
+.page-velvet .section-copy{font:16px/1.5 "Segoe UI";color:#c9c2c4}
+.page-velvet #playerBar.visible{position:fixed!important;inset:auto 0 0!important;width:100%!important;max-width:none!important;transform:none!important;border-radius:0!important;background:#090809!important;border:0!important;border-top:1px solid #333!important;padding:12px var(--edge)!important;display:grid!important;grid-template-columns:24% 1fr 22%;align-items:center;gap:16px;z-index:100}
+#playerBar .player-center{min-width:0}
+@media(max-width:850px){
+.midnav{height:104px;flex-wrap:wrap}
+.midnav .logo{font-size:23px}
+.midnav .topbar-links{order:3!important;width:100%!important;justify-content:space-between!important;gap:0!important}
+.midnav a,.midnav button{font-size:14px}
+.page-home .app-shell{background:linear-gradient(transparent 52%,#050505) 0 100px/100% 370px no-repeat,url(../midnight.png) 90% 100px/auto 370px no-repeat,#050505!important}
+.midhome .feature{height:360px;justify-content:flex-end}
+.midhome h1{font-size:clamp(52px,13vw,84px);text-shadow:0 2px 20px black}
+.midhome .feature button{margin-top:16px;padding:11px 24px}
+.covers{grid-auto-columns:42%;gap:4%}
+.covers strong{font-size:16px}
+.page-velvet #playerBar.visible{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:10px!important}
+#playerBar .player-right,#playerBar .player-progress,#playerShuffle,#playerRepeat{display:none!important}
+#playerBar .player-controls{display:flex;gap:5px}
+#playerBar .player-meta{min-width:0}
+}
+
+body.page-velvet :is(.app-shell,.main-shell,.content,#pageRoot){backdrop-filter:none!important;filter:none!important}
+body.page-velvet :is(.station-player-signal-strip,.station-player-route-note,.artist-stage-glance,.artist-stage-floating-card,.artist-stage-signal-card,.search-hero-stats,.search-hero-note,.library-summary-grid){display:none!important}
+body.page-velvet :is(.station-player,.station-player-shell,.station-player-head,.artists-gallery-main,.artists-gallery-rail,.search-hero-panel,.library-hero-panel,.song-row,.station-queue-panel){border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:12px 0!important}
+body.page-velvet .song-row{border-bottom:1px solid #292628!important}
+body.page-velvet .song-row:hover{background:#220810!important}
+body.page-velvet :is(.station-player-head,.station-player-copy-wrap){display:block!important}
+body.page-velvet :is(.artist-stage-name,.search-hero-query){font:italic 400 clamp(34px,5vw,80px)/1 Georgia!important}
+body.page-velvet:not(.page-home){background:radial-gradient(ellipse at 85% 0%,#360511,transparent 44%) no-repeat 0 0/100% 680px,#050505!important}
+#midQueue{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(390px,95vw);border:0;background:#130d10;color:white;padding:24px}
+#midQueue::backdrop{background:#0009}
+#midQueue button,#queueToggle{background:none;border:none;color:inherit;cursor:pointer;font:16px "Segoe UI";padding:12px;text-align:left}
+#midQueue button{display:block;width:100%;border-bottom:1px solid #ffffff20}
+#midQueue button:hover,#queueToggle:hover{color:#ff7590}
+#queueToggle{font-size:22px}
+@media(max-width:850px){
+#playerBar .player-controls{gap:0!important}
+#playerBar .player-controls button{max-width:38px;padding:4px!important;min-width:32px}
+#queueToggle{padding:4px}
+.page-velvet .station-player-main{display:block!important}
+.page-velvet .station-player-art-shell{max-width:180px;margin:auto}
+}
+body.page-velvet .search-lane-grid,body.page-velvet .search-hero-panel--empty :is(.search-hero-copy,.search-filter-bar){display:none!important}
+.covers img:not([src]){border:0;display:block;background:radial-gradient(circle at center,#b9213a 0 12%,transparent 13%),repeating-radial-gradient(circle,#232024 0 2px,#121014 3px 5px)}
+.covers img:not([src])::after{content:"";display:block;width:100%;height:100%;background:inherit}
+
+#playerBar .player-controls .btn-icon,#playerBar .vol-wrap{border:none!important;box-shadow:none!important;background:none!important}
+#playerBar #playerToggle{background:#fff8ed!important;color:#101010!important;border-radius:50%!important;box-shadow:none!important}
+#playerBar .player-controls{justify-content:center!important}
+#playerBar .player-progress{width:100%}

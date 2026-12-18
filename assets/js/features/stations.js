@@ -273,8 +273,8 @@ export async function renderStationsPage(container) {
     <section class="stations-page">
       ${pageHead({
         kicker: 'Station Atlas',
-        title: 'Signal Deck',
-        copy: 'Choose a route, control it in the chamber, and keep the rest of the page contained instead of stacked into one long spill.'
+        title: 'Stations',
+        copy: 'Choose a mood and start listening.'
       })}
 
       <div class="stations-layout">
@@ -488,5 +488,6 @@ export async function renderStationsPage(container) {
     hashListenerBound = true;
   }
 }
+
 
 

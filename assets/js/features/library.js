@@ -147,8 +147,8 @@ function overviewMarkup() {
       <article class="panel library-hero-panel">
         <div class="library-hero-copy">
           <span class="panel-kicker">Memory Plane</span>
-          <div class="section-title" style="margin-top:12px">Stacks with depth.</div>
-          <p class="section-copy">Likes, playlists, and recent returns stay in one controlled vault so the library feels like hardware memory, not a dashboard.</p>
+          <div class="section-title" style="margin-top:12px">Your library</div>
+          <p class="section-copy">Your playlists, favorites and listening history.</p>
         </div>
         <div class="library-hero-actions inline-actions">
           <button class="btn btn-primary" type="button" data-open-create-playlist>Build new stack</button>
@@ -318,3 +318,4 @@ export function mountLibraryPage(container) {
 
   renderLibraryView(container);
 }
+

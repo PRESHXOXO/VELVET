@@ -195,8 +195,8 @@ function renderSearchState(container, results, { loading = false, activeFilter =
     <section class="search-stage">
       ${pageHead({
         kicker: 'Perspective Search',
-        title: 'Search Radar',
-        copy: 'Sweep through Velvet&apos;s local catalog first, then let live pulls widen the frame without flattening the room.'
+        title: 'Search',
+        copy: 'Find a song, artist or station.'
       })}
       ${query ? `
         <article class="panel search-hero-panel">
@@ -347,3 +347,4 @@ export function mountSearchPage(container){
 
   updateQuery(currentResults.query);
 }
+

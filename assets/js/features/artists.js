@@ -282,8 +282,8 @@ export function renderArtistsPage(container) {
     <section class="artists-page artists-gallery-page">
       ${pageHead({
         kicker: 'Velvet Gallery',
-        title: 'Artist Salon',
-        copy: 'Move through one voice at a time: quiet rail, lifted portrait stage, and a recessed listening shelf.',
+        title: 'Artists',
+        copy: 'Find an artist and explore their music.',
         linkText: 'Back Home',
         linkHref: 'index.html'
       })}
@@ -472,3 +472,4 @@ export function renderArtistsPage(container) {
     hashListenerBound = true;
   }
 }
+
