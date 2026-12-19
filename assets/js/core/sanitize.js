@@ -10,8 +10,15 @@ export function escapeHtml(value = '') {
 export function normalizeText(value = '', { fallback = '', maxLength = 160 } = {}) {
   const cleaned = String(value ?? '')
     .replace(/[\u0000-\u001F\u007F]+/g, ' ')
-    .replace(/&(?=(#\d+|#x[a-fA-F0-9]+|[a-zA-Z]{2,8});?)/g, ' and ')
-    .replace(/[<>"`]/g, ' ')
+    .replace(/\band (amp|quot|#39|apos);/gi, '&$1;')
+    .replace(/&amp;/gi, '&')
+    .replace(/&#(x[0-9a-f]+|[0-9]+);/gi, (_, code) => {
+      const n = code[0].toLowerCase()==='x' ? parseInt(code.slice(1),16) : Number(code);
+      return n >= 32 && n <= 0x10ffff ? String.fromCodePoint(n) : ' ';
+    })
+    .replace(/&apos;/gi, "'").replace(/&quot;/gi, '"')
+    .replace(/&nbsp;/gi, ' ').replace(/&lt;|&gt;/gi, ' ')
+    .replace(/(^|\s)"/g,'$1“').replace(/"/g,'”').replace(/[<>\x60]/g,' ')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, Math.max(0, Number(maxLength) || 0));

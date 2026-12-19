@@ -2,7 +2,7 @@ import { stations, seedSongs, artistProfiles } from '../data/catalog.js';
 import { normalizeText, safeUrl, safeVideoId, sanitizeTextList, sanitizeTrack } from './sanitize.js';
 
 export function normalizeSearch(value = '') {
-  return String(value ?? '').toLowerCase().trim();
+  return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 }
 
 export function slugify(value = '') {
@@ -183,3 +183,4 @@ export function findTrackByVideoId(videoId) {
 }
 
 export { stations };
+

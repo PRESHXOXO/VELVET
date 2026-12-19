@@ -128,3 +128,54 @@ body.page-velvet .search-lane-grid,body.page-velvet .search-hero-panel--empty :i
 .radio .tuneActions button:nth-child(n+4){grid-column:span 3}
 .radio .dial{margin-bottom:4px}
 }
+.voices h1{font:italic 400 clamp(46px,6.5vw,100px)/1.1 Georgia;letter-spacing:-.06em;margin:0 auto 14px 0;overflow-wrap:anywhere}
+.voices .voiceHead,.voiceBio,.voiceButtons{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.voices .voiceHead input,.voiceHead button,.voiceButtons button{min-height:46px;border:1px solid #ffffff40;border-radius:30px;padding:0 20px;background:#130d10;color:white;font:16px "Segoe UI"}
+.voices button{cursor:pointer}
+.voices button:is(:hover,[aria-pressed=true]),#playArtistTracks{background:#b70932}
+.voices button:disabled{opacity:.5}
+.voiceGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:38px 2.7vw;margin:32px 0}
+.voiceGrid a{text-align:center;color:inherit;font-size:18px}
+.voices a:hover{color:#ff849e}
+.portrait{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#882039,#210e1b);margin-bottom:14px}
+.portrait i{font:italic 42px Georgia;color:#ffdbd9}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.voiceGrid a:hover img{transform:scale(1.06)}
+.voiceBio{gap:4vw;margin:38px 0}
+.voiceBio .portrait{width:clamp(155px,20vw,315px)}
+.voiceBio>div{flex:1;min-width:0}
+.voices .song-list{margin-bottom:30px}
+.voices p:empty{display:none}
+.page-search .search-hero-panel .search-hero-copy,.page-search .search-hero-panel .search-hero-meta{min-width:0;overflow-wrap:anywhere}
+.page-search .search-hero-panel .search-hero-query{font-size:clamp(26px,3vw,46px)!important}
+@media(max-width:680px){
+.voiceGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+.voiceHead h1{width:100%;margin-bottom:0}
+.voices .voiceHead input{min-width:0;flex:1;padding:0 14px}
+.voiceHead button,.voiceButtons button{padding:0 12px;font-size:14px}
+.voiceBio{flex-direction:column;text-align:center;margin:20px 0}
+.voiceButtons{justify-content:center;gap:6px}
+}
+body.page-search form.topbar-search:focus-within,body.page-search form.topbar-search{background:#181216!important;box-shadow:none!important;border:1px solid #754151!important}
+body.page-search form.topbar-search input{background:transparent!important;color:white!important;-webkit-text-fill-color:white!important;font-size:17px!important;box-shadow:none!important;outline:none!important}
+body.page-search form.topbar-search:focus-within{border-color:#ff5380!important}
+.instant h1{font:italic 52px Georgia}
+.instant h2{font:600 24px "Segoe UI";margin:26px 0 12px}
+.instant .findActions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.instant .findActions :is(button,a){display:flex;align-items:center;gap:6px;background:#191417!important;color:#fff!important;font:15px "Segoe UI"!important;letter-spacing:normal;text-transform:none;min-height:40px;padding:0 14px;border-radius:30px;border:1px solid #ffffff21;cursor:pointer}
+.instant .findActions :is(button.is-active,button:hover,a:hover){background:#ae0931!important}
+.instant .findActions strong{color:white!important}
+.instant .song-row,.voices .song-row{color:white!important}
+:is(.instant,.voices) .song-title{color:#fff!important}
+:is(.instant,.voices) .song-sub{color:#c7bdc3!important}
+.instant p:empty{display:none}
+body.page-velvet :is(.instant,.voices) .song-row{display:grid!important;grid-template-columns:40px 48px minmax(0,1fr) 40px 40px!important;gap:8px!important;align-items:center}
+body.page-velvet :is(.instant,.voices) .song-row .btn-icon{display:grid!important;place-items:center;width:40px;height:40px}
+body.page-velvet :is(.instant,.voices) .song-row .song-main{min-width:0}
+body.page-velvet :is(.instant,.voices) .song-row .song-title{font:600 16px/1.35 "Segoe UI"!important;white-space:normal;overflow-wrap:anywhere}
+body.page-velvet .instant .findActions button span{font:14px "Segoe UI";letter-spacing:0;text-transform:none}
+@media(max-width:520px){
+body.page-velvet :is(.instant,.voices) .song-row{grid-template-columns:40px minmax(0,1fr) 40px 40px!important;gap:5px!important}
+body.page-velvet :is(.instant,.voices) .song-row .song-thumb{display:none!important}
+}
+

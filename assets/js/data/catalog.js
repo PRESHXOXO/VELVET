@@ -227,7 +227,7 @@ export const seedSongs = [
   { title: 'Yeah!', artist: 'Usher', videoId: 'GxBSyx85Kp8', artistSlug: 'usher', year: '2004', tags: ['2000s r&b', 'club', 'male vocals'] },
   { title: 'So Sick', artist: 'Ne-Yo', videoId: 'IxszlJppRQI', artistSlug: 'ne-yo', year: '2006', tags: ['2000s r&b', 'breakup songs', 'radio gold'] },
   { title: 'You Make Me Wanna...', artist: 'Usher', videoId: 'bQRzrnH6_HY', artistSlug: 'usher', year: '1997', tags: ['90s r&b', 'slow jams', 'male vocals'] },
-  { title: 'Try Again', artist: 'Aaliyah', videoId: 'nEF_-IcnQC4', artistSlug: 'aaliyah', year: '2000', tags: ['2000s r&b', 'women of r&b', 'cool swing'] },
+  { title: 'Try Again', artist: 'Aaliyah', videoId: 'qTA0RuZoIxM', artistSlug: 'aaliyah', year: '2000', tags: ['2000s r&b', 'women of r&b', 'cool swing'] },
   { title: 'Rock the Boat', artist: 'Aaliyah', videoId: 'A5AAcgtMjUI', artistSlug: 'aaliyah', year: '2001', tags: ['2000s r&b', 'slow jams', 'women of r&b'] },
   { title: 'Family Affair', artist: 'Mary J. Blige', videoId: 'znlFu_lemsU', artistSlug: 'mary-j-blige', year: '2001', tags: ['hip hop soul', '2000s r&b', 'party'] },
   { title: 'I Believe I Can Fly', artist: 'R. Kelly', videoId: 'GIQn8pab8Vc', artistSlug: 'r-kelly', year: '1996', tags: ['90s r&b', 'ballads', 'power vocal'] },
@@ -398,4 +398,5 @@ export const artistProfiles = {
     tags: ['current r&b', 'sensual', 'after-hours']
   }
 };
+
 
