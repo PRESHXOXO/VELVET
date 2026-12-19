@@ -1,8 +1,9 @@
+import { toast } from './ui.js';
 import { state, syncPlayback, registerTrackPlayback, toggleLike, toggleShufflePlayback, cycleRepeatMode } from './state.js';
 import {
   loadVideo,
   playVideo,
-  pauseVideo,
+  pauseVideo, discoveryPlaying,
   setVolume,
   getCurrentTime,
   getDuration,
@@ -315,7 +316,11 @@ export function setQueue(queue, index = 0){
 export async function playTrack(track, queue = null, index = 0){
   if (!track?.videoId) return;
 
-  if(document.hidden)return; window.dispatchEvent(new Event("velvet:discovery")); document.documentElement.classList.add("watching"); const requestToken = ++playRequestToken;
+  if(document.hidden)return;
+  resumeId=null;
+  window.dispatchEvent(new Event('velvet:discovery'));
+  document.documentElement.classList.add('watching');
+  const requestToken=++playRequestToken;
 
   if (Array.isArray(queue)) {
     state.queue = queue;
@@ -435,7 +440,7 @@ export function refreshPlayer(){
   renderBar();
 }
 
-export function pauseDiscovery(){
+export function pauseDiscovery(){ resumeId=null;
   document.documentElement.classList.remove('watching');
   if(!state.isPlaying)return;
   playRequestToken++;
@@ -445,6 +450,33 @@ export function pauseDiscovery(){
   pauseVideo().catch(()=>{});
   renderBar();
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseDiscovery()});
+let resumeId=null;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    const playing=state.isPlaying && discoveryPlaying();
+    pauseDiscovery();
+    resumeId=playing ? state.currentTrack?.videoId : null;
+    return;
+  }
+  const previous=resumeId;
+  resumeId=null;
+  if(previous && previous===state.currentTrack?.videoId && !state.isPlaying &&
+     !document.documentElement.classList.contains('localActive')){
+    togglePlay();
+  }
+});
 window.addEventListener('pagehide',pauseDiscovery);
 
+
+
+function showPlaybackProblem(message){
+  if(!state.isPlaying)return;
+  ++playRequestToken;
+  stopProgress();
+  state.isPlaying=false;
+  syncPlayback();
+  renderBar();
+  toast(message);
+}
+window.addEventListener('velvet:unavailable',()=>showPlaybackProblem('YouTube could not play this track. Try Next.'));
+window.addEventListener('velvet:play-blocked',()=>showPlaybackProblem('Tap Play to resume.'));

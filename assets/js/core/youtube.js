@@ -95,7 +95,10 @@ export async function ensurePlayer() {
             if (playerReadyResolver) playerReadyResolver(yt);
           },
           onError: () => {
-            // keep player alive; load-specific errors handled elsewhere
+            window.dispatchEvent(new Event('velvet:unavailable'));
+          },
+          onAutoplayBlocked: () => {
+            window.dispatchEvent(new Event('velvet:play-blocked'));
           }
         }
       });
@@ -150,7 +153,12 @@ export async function playVideo() {
   if(!document.hidden && document.documentElement.classList.contains("watching"))yt.playVideo();
 }
 
-export async function pauseVideo() { ++loadRequestToken;
+export function discoveryPlaying(){
+  return playerInstance?.getPlayerState?.() === 1;
+}
+
+export async function pauseVideo() {
+  ++loadRequestToken;
   const yt = safePlayer(await waitForPlayerReady());
   yt.pauseVideo();
 }
@@ -214,4 +222,6 @@ export async function fetchSongs(query, max = 12) {
       !item.title.toLowerCase().includes('private video')
     );
 }
+
+
 

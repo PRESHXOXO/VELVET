@@ -450,7 +450,11 @@ function initSharedRuntime() {
   ensureLuxuryStylesheet();
   ensureNanoStylesheet();
   ensureTopbarLinks();
-  ensureFloatingPlayerShell(); installQueue();
+  ensureFloatingPlayerShell();
+  const target = document.getElementById('yt-wrap');
+  target.removeAttribute('style');
+  document.getElementById('playerBar').prepend(target);
+  installQueue();
   initPlayer(); installAudio();
   initGlobalUi();
   initTopbarSearch();
@@ -516,6 +520,7 @@ function installQueue(){
     dialog.showModal();
   };
 }
+
 
 
 
