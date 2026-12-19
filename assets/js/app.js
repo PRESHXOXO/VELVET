@@ -451,9 +451,6 @@ function initSharedRuntime() {
   ensureNanoStylesheet();
   ensureTopbarLinks();
   ensureFloatingPlayerShell();
-  const target = document.getElementById('yt-wrap');
-  target.removeAttribute('style');
-  document.getElementById('playerBar').prepend(target);
   installQueue();
   initPlayer(); installAudio();
   initGlobalUi();
@@ -520,6 +517,7 @@ function installQueue(){
     dialog.showModal();
   };
 }
+
 
 
 
