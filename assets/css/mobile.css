@@ -1,0 +1,54 @@
+:root{--safe:env(safe-area-inset-bottom,0px);--dock:0px}
+.localActive #playerBar.visible{display:none!important}
+#localBar:not([hidden]),#listening[open]{background:#100b0e;color:#fff9ed;border:0;font:16px/1.4 "Segoe UI",system-ui,sans-serif}
+#localBar:not([hidden]){display:flex;position:fixed;inset:auto 0 var(--dock);align-items:center;padding:10px 4%;border-top:1px solid #52303b;z-index:101;gap:8px}
+#localBar button,#listening button,.addMusic{font:inherit;border:0;background:transparent;color:inherit;cursor:pointer;padding:10px;min-height:44px;min-width:44px}
+#localBar #expandAudio,#audioList button:first-child{flex:1;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#localBar #expandAudio::before{content:'MY AUDIO';display:block;font-size:10px;letter-spacing:.2em;color:#ffaabd}
+#localBar #localToggle,#listening #playLocal,.addMusic{background:#b40934;border-radius:40px;color:white;text-align:center}
+#listening[open]{box-sizing:border-box;width:min(100%,540px);max-width:100vw;margin:auto 0 auto auto;height:100dvh;max-height:100dvh;background:radial-gradient(ellipse at 50% 12%,#50091c,transparent 52%),#0c090b;padding:calc(16px + env(safe-area-inset-top)) 24px calc(32px + var(--safe));overscroll-behavior:contain}
+#listening::backdrop{background:#030104bc}
+#listening :is(.listenHead,.transport,.times),#audioList>div{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#listening h1{font:italic 40px Georgia;letter-spacing:-.06em;margin:0}
+#listening h2{font:600 21px/1.2 system-ui;text-align:center;overflow-wrap:anywhere}
+#listening p{color:#d6bbc5;font-size:14px}
+#listening #disc{margin:24px auto;width:min(78%,32vh);touch-action:pan-y}
+#disc img{display:block;width:100%;border-radius:16px;box-shadow:0 20px 46px #0006}
+#listening .times{color:#dbc9cd;font-size:13px}
+#listening .transport{justify-content:center;margin:8px 0 24px}
+#listening #playLocal{width:104px}
+#seekLocal{width:100%;accent-color:#ed315a;height:28px}
+.addMusic{display:block;position:relative;overflow:hidden;margin:20px 0 12px}
+.addMusic input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.addMusic:focus-within{outline:2px solid white}
+#listening #audioList>div{border-top:1px solid #ffffff22}
+#listening [aria-current=true]{color:#ff7598}
+#yt-wrap{display:none}
+html.watching #yt-wrap{display:block!important;position:fixed!important;inset:auto 12px calc(116px + var(--dock)) auto!important;z-index:95;width:min(356px,94vw)!important;height:200px!important;border:0}
+html.watching body.page-velvet .content{padding-bottom:calc(360px + var(--dock))!important}
+#playerBar .player-meta{cursor:default}
+@media(max-width:850px){
+:root{--dock:calc(58px + var(--safe))}
+body.page-velvet .midnav{height:calc(65px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);flex-wrap:nowrap;position:static}
+body.page-velvet .midnav .topbar-links{position:fixed!important;inset:auto 0 0!important;background:#0a0809!important;border-top:1px solid #39262d!important;z-index:105!important;box-sizing:border-box!important;height:var(--dock)!important;align-items:center!important;padding:0 4vw var(--safe)!important}
+.midnav .topbar-links a{font:500 clamp(12px,3.5vw,16px) system-ui;padding:12px 0}
+.midnav .logo{font-size:clamp(18px,5vw,24px)}
+.midnav #audioOpen{color:#fff7ed;font-weight:600}
+body.page-velvet #playerBar.visible{bottom:var(--dock)!important}
+body.page-velvet .content{padding-bottom:calc(124px + var(--dock))!important}
+html.watching #yt-wrap{bottom:calc(92px + var(--dock))!important}
+body.page-home .app-shell{background-position:0 65px,90% 65px!important}
+}
+@media(display-mode:standalone) and (prefers-reduced-motion:no-preference){
+body::after{display:none}
+#velvetLaunch{position:fixed;inset:0;z-index:300;background:#080507 url(/assets/velvet-192.png) center/112px no-repeat;pointer-events:none;animation:arrive .65s both}
+@keyframes arrive{0%,45%{opacity:1}100%{opacity:0;visibility:hidden}}
+}
+body.page-velvet .mobileHolder{display:contents!important}
+body.page-velvet .mobileHolder .topbar-links{gap:0!important;justify-content:space-between!important;width:100%!important}
+@media(max-width:850px){
+body.page-velvet .midnav:not(.mobileHolder){height:calc(65px + env(safe-area-inset-top))}
+}
+.artChoice{display:block;position:relative;overflow:hidden;text-align:center;color:#ffb0bd;font-size:14px;padding:8px;width:144px;margin:0 auto}
+.artChoice input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+#disc img{object-fit:cover;aspect-ratio:1}

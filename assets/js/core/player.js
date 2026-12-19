@@ -315,7 +315,7 @@ export function setQueue(queue, index = 0){
 export async function playTrack(track, queue = null, index = 0){
   if (!track?.videoId) return;
 
-  const requestToken = ++playRequestToken;
+  if(document.hidden)return; window.dispatchEvent(new Event("velvet:discovery")); document.documentElement.classList.add("watching"); const requestToken = ++playRequestToken;
 
   if (Array.isArray(queue)) {
     state.queue = queue;
@@ -343,7 +343,7 @@ export async function playTrack(track, queue = null, index = 0){
     window.dispatchEvent(new CustomEvent('velvet:library-changed'));
   } catch (_err) {
     if (requestToken === playRequestToken) {
-      state.isPlaying = false;
+      document.documentElement.classList.remove("watching"); state.isPlaying = false;
       syncPlayback();
       renderBar();
     }
@@ -366,10 +366,10 @@ export async function togglePlay(){
 
   try {
     if (state.isPlaying) {
-      await playVideo();
+      window.dispatchEvent(new Event("velvet:discovery")); document.documentElement.classList.add("watching"); await playVideo();
       startProgress();
     } else {
-      await pauseVideo();
+      document.documentElement.classList.remove("watching"); await pauseVideo();
       stopProgress();
     }
   } catch (_err) {
@@ -434,3 +434,17 @@ export async function prevTrack(){
 export function refreshPlayer(){
   renderBar();
 }
+
+export function pauseDiscovery(){
+  document.documentElement.classList.remove('watching');
+  if(!state.isPlaying)return;
+  playRequestToken++;
+  state.isPlaying=false;
+  stopProgress();
+  syncPlayback();
+  pauseVideo().catch(()=>{});
+  renderBar();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseDiscovery()});
+window.addEventListener('pagehide',pauseDiscovery);
+

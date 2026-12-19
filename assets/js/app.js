@@ -1,3 +1,4 @@
+import { installAudio } from './features/audio.js';
 import { initPlayer, playFromQueue, refreshPlayer } from './core/player.js';
 import { normalizeQuery } from './core/search.js';
 import { initGlobalUi, resolveTrack } from './core/ui.js';
@@ -450,7 +451,7 @@ function initSharedRuntime() {
   ensureNanoStylesheet();
   ensureTopbarLinks();
   ensureFloatingPlayerShell(); installQueue();
-  initPlayer();
+  initPlayer(); installAudio();
   initGlobalUi();
   initTopbarSearch();
   initInternalRouting();
@@ -515,5 +516,6 @@ function installQueue(){
     dialog.showModal();
   };
 }
+
 
 

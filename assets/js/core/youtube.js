@@ -123,7 +123,7 @@ export async function loadVideo(videoId) {
   const requestToken = ++loadRequestToken;
   const yt = safePlayer(await waitForPlayerReady());
 
-  yt.loadVideoById(safeId);
+  if(document.hidden || requestToken!==loadRequestToken)return; yt.loadVideoById(safeId);
 
   await wait(120);
 
@@ -147,10 +147,10 @@ export async function cueVideo(videoId) {
 
 export async function playVideo() {
   const yt = safePlayer(await waitForPlayerReady());
-  yt.playVideo();
+  if(!document.hidden && document.documentElement.classList.contains("watching"))yt.playVideo();
 }
 
-export async function pauseVideo() {
+export async function pauseVideo() { ++loadRequestToken;
   const yt = safePlayer(await waitForPlayerReady());
   yt.pauseVideo();
 }
@@ -214,3 +214,4 @@ export async function fetchSongs(query, max = 12) {
       !item.title.toLowerCase().includes('private video')
     );
 }
+
