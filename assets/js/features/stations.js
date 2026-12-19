@@ -133,7 +133,7 @@ export async function renderStationsPage(container) {
       <div class="tuned">
         <div><h2>${esc(station.name)}</h2><p>${esc(station.description || station.query)}</p></div>
         <div class="tuneActions">
-          <button id="playActiveStation" ${disabled}>${current.isCurrent && state.isPlaying?'Ⅱ Pause':'▶ Play'}</button>
+          <button id="playActiveStation" ${disabled}>${current.isCurrent && state.isPlaying?'Ⅱ Pause':'View mix'}</button>
           <button id="shuffleActiveStation" ${disabled}>Shuffle</button>
           <button id="stepActiveStation" ${disabled}>Next</button>
           <button id="toggleStationPin" aria-pressed="${pinned}">${pinned?'♥ Saved':'♡ Save'}</button>
@@ -174,7 +174,7 @@ export async function renderStationsPage(container) {
     if (current.isCurrent) {
       await togglePlay();
     } else {
-      await playFromQueue(queue, current.index);
+      playFromQueue(queue, current.index); document.getElementById('queueToggle').click();
     }
 
     rerenderStation();
@@ -183,8 +183,8 @@ export async function renderStationsPage(container) {
   const stepStationQueue = async () => {
     if (!queue.length) return;
 
-    const nextIndex = current.isCurrent
-      ? (current.index + 1) % queue.length
+    const nextIndex = state.queue.length && state.queue[0]?.videoId===queue[0]?.videoId
+      ? (state.queueIndex + 1) % queue.length
       : 0;
 
     await playFromQueue(queue, nextIndex);
@@ -269,6 +269,7 @@ export async function renderStationsPage(container) {
     hashListenerBound = true;
   }
 }
+
 
 
 

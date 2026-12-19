@@ -50,29 +50,8 @@ body.page-velvet .midnav:not(.mobileHolder){height:calc(65px + env(safe-area-ins
 .artChoice input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
 #disc img{object-fit:cover;aspect-ratio:1}
 
-/* Reserve a single row for the embed and playback controls. */
-html.watching{--video-width:clamp(200px,28vw,356px);scroll-padding-bottom:calc(224px + var(--dock))}
-html.watching body.page-velvet #playerBar.visible{
-  display:grid!important;grid-template-columns:var(--video-width) minmax(0,1fr) auto!important;
-  grid-template-rows:auto auto;align-content:center;gap:10px 28px;padding:0 3vw 0 0!important;
-  height:201px!important;background:#0c090b!important;overflow:visible!important;
-}
-html.watching #playerBar #yt-wrap{
-  display:block!important;position:static!important;width:var(--video-width)!important;height:200px!important;
-  grid-column:1;grid-row:1/3;border:none;align-self:center;
-}
-html.watching #playerBar .player-meta{grid-area:1/2;align-self:end;min-width:0}
-html.watching #playerBar .player-art{display:none!important}
-html.watching #playerBar .player-text{min-width:0;text-align:center;width:100%}
-html.watching #playerBar .player-center{grid-area:2/2;align-self:start}
-html.watching #playerBar .player-right{grid-area:1/3/3/4}
-html.watching body.page-velvet .content{padding-bottom:calc(240px + var(--dock))!important}
-@media(max-width:850px){
-  html.watching body.page-velvet #playerBar.visible{
-    grid-template-columns:var(--video-width) minmax(0,1fr)!important;gap:14px 6px;
-    padding:0 6px 0 0!important;
-  }
-  html.watching #playerBar .player-controls{flex-wrap:wrap;justify-content:center}
-  html.watching #playerBar .player-text :is(strong,span){max-width:100%;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-  html.watching #playerBar .player-center{width:100%;min-width:0}
-}
+body.page-velvet #playerBar.visible{grid-template-columns:minmax(0,1fr) auto!important}
+#playerBar .player-text>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#playerBar .player-controls{display:flex;gap:8px;align-items:center}
+#externalTrack{color:#ffb0bd;font:600 14px system-ui}
+#dismissTrack{font-size:24px;background:none;color:#fff;border:0;cursor:pointer}

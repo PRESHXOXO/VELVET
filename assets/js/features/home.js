@@ -21,9 +21,9 @@ export function mountHomePage(root){
       const n=stations.findIndex(s=>s.name===name);
       if(n>=0 && getStationTracks(n).length) rows.push([esc(name),getStationTracks(n).slice(0,10)]);
     }
-    root.innerHTML='<div class="midhome"><div class="feature"><h1>After Hours</h1><p>VELVET RADIO</p><span>Slow jams and late-night R&amp;B</span><button>▶　Play mix</button></div>'+rows.map(row=>shelf(...row)).join('')+'</div>';
+    root.innerHTML='<div class="midhome"><div class="feature"><h1>After Hours</h1><p>VELVET RADIO</p><span>Slow jams and late-night R&amp;B</span><button>View mix ↗</button></div>'+rows.map(row=>shelf(...row)).join('')+'</div>';
     root.querySelectorAll('img').forEach(img=>img.onerror=()=>img.removeAttribute('src'));
-    root.querySelector('.feature button').onclick=()=>playFromQueue(mix,0);
+    root.querySelector('.feature button').onclick=()=>{playFromQueue(mix,0);document.getElementById('queueToggle').click()};
     root.querySelectorAll('.covers').forEach((el,i)=>{
       el.onclick=e=>{
         const button=e.target.closest('button');
@@ -38,6 +38,7 @@ export function mountHomePage(root){
   }
   render();
 }
+
 
 
 

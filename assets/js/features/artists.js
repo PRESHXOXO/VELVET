@@ -44,7 +44,7 @@ export function renderArtistsPage(root){
     <a href="artists.html">← All artists</a>
     <div class="voiceBio">${portrait(active)}<div><h1>${name}</h1>
       <div class="voiceButtons">
-        <button id="playArtistTracks">▶ Play</button><button id="shuffleArtistTracks">Shuffle</button>
+        <button id="playArtistTracks">View tracks</button><button id="shuffleArtistTracks">Shuffle</button>
         <button id="toggleArtistPin"></button><button id="buildArtistStack">+ Playlist</button>
       </div></div></div>
     <h2>Tracks</h2><p role="status">Finding more music…</p><div class="song-list"></div>
@@ -57,7 +57,7 @@ export function renderArtistsPage(root){
   }
   updatePin();
   pin.onclick=()=>{toggleFavoriteArtist(slug);updatePin()};
-  root.querySelector('#playArtistTracks').onclick=()=>playFromQueue(tracks,0);
+  root.querySelector('#playArtistTracks').onclick=()=>{playFromQueue(tracks,0);document.getElementById('queueToggle').click()};
   root.querySelector('#shuffleArtistTracks').onclick=()=>playFromQueue([...tracks].sort(()=>Math.random()-.5),0);
   root.querySelector('#buildArtistStack').onclick=()=>{
     if(createPlaylistFromTracks(active.name,tracks)){
@@ -87,3 +87,4 @@ export function renderArtistsPage(root){
     draw();
   });
 }
+

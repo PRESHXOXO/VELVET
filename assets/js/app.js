@@ -153,63 +153,17 @@ function ensureTopbarLinks() {
   nav.insertBefore(searchLink, playlistButton || null);
 }
 
-function ensureFloatingPlayerShell() {
-  const bar = document.getElementById('playerBar');
-  if (!bar) return;
-
-  if (bar.dataset.luxuryPlayer === 'true' && bar.querySelector('#playerShuffle') && bar.querySelector('.player-source-row')) {
-    return;
-  }
-
-  bar.dataset.luxuryPlayer = 'true';
-  bar.setAttribute('data-player-surface', '');
-  bar.innerHTML = `
+function ensureFloatingPlayerShell(){
+  document.getElementById('playerBar').innerHTML=`
     <div class="player-meta">
-      <div class="player-art"><img id="playerArt" data-player-artwork src="" alt=""></div>
-      <div class="player-text">
-        <span class="player-kicker">Now Playing</span>
-        <strong id="playerTitle" class="player-title" data-player-track-title></strong>
-        <span id="playerArtist" class="player-artist" data-player-track-artist></span>
-      </div>
+      <div class="player-art"><img id="playerArt" alt=""></div>
+      <div class="player-text"><strong id="playerTitle"></strong><span id="playerArtist"></span></div>
     </div>
-    <div class="player-center">
-      <div class="player-source-row">
-        <span class="player-chip" data-player-track-album>Velvet Select</span>
-        <span class="player-source">Source: YouTube <em>HQ / Adaptive</em></span>
-      </div>
-      <div class="player-controls">
-        <button id="playerPrev" class="btn-icon" type="button" aria-label="Previous track">
-          <svg viewBox="0 0 24 24"><path d="M11 19 2 12l9-7v14z" fill="currentColor" stroke="none"></path><path d="M22 5v14" stroke="currentColor" stroke-width="1.8"></path></svg>
-        </button>
-        <button id="playerToggle" class="btn btn-primary" type="button" data-player-command="toggle" aria-label="Start playback">Play</button>
-        <button id="playerNext" class="btn-icon" type="button" aria-label="Next track">
-          <svg viewBox="0 0 24 24"><path d="m13 5 9 7-9 7V5z" fill="currentColor" stroke="none"></path><path d="M2 5v14" stroke="currentColor" stroke-width="1.8"></path></svg>
-        </button>
-        <button id="playerShuffle" class="btn-icon" type="button" data-player-command="shuffle" aria-label="Enable shuffle">
-          <svg viewBox="0 0 24 24"><path d="M16 3h5v5"></path><path d="M4 20l8-8"></path><path d="M12 12l4-4 5 5"></path><path d="M4 4l5 5"></path></svg>
-        </button>
-        <button id="playerRepeat" class="btn-icon" type="button" data-player-command="repeat" data-repeat-mode="off" aria-label="Repeat off">
-          <svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><path d="M7 23l-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
-          <span class="player-repeat-badge" data-repeat-badge>Off</span>
-        </button>
-      </div>
-      <div class="player-progress">
-        <span id="playerTimeCurrent" class="player-time" data-player-progress-current>0:00</span>
-        <div id="playerTrack" class="player-track"><div id="playerFill" class="player-fill" data-player-progress-fill></div></div>
-        <span id="playerTimeDuration" class="player-time" data-player-progress-duration>0:00</span>
-      </div>
-    </div>
-    <div class="player-right">
-      <button id="playerLike" class="btn-icon" type="button" data-player-like-toggle aria-label="Like current track"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.2A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
-      <div class="vol-wrap">
-        <span style="font-size:11px;color:var(--muted)">Volume</span>
-        <input id="playerVolume" data-player-volume-input type="range" min="0" max="100" value="65" aria-label="Player volume">
-        <small data-player-volume-value>65%</small>
-      </div>
-    </div>
-  `;
+    <div class="player-controls">
+      <a id="externalTrack" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      <button id="dismissTrack" aria-label="Dismiss selection">×</button>
+    </div>`;
 }
-
 function escapeHtml(value = '') {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -451,9 +405,6 @@ function initSharedRuntime() {
   ensureNanoStylesheet();
   ensureTopbarLinks();
   ensureFloatingPlayerShell();
-  const target = document.getElementById('yt-wrap');
-  target.removeAttribute('style');
-  document.getElementById('playerBar').prepend(target);
   installQueue();
   initPlayer(); installAudio();
   initGlobalUi();
@@ -520,6 +471,7 @@ function installQueue(){
     dialog.showModal();
   };
 }
+
 
 
 
