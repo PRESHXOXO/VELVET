@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Velvet">
   <link rel="stylesheet" href="assets/css/mobile.css">
-</head>
+  <link rel="stylesheet" href="assets/css/live-link.css"></head>
 <body class="page-velvet page-home">
   <div id="velvetLaunch" aria-hidden="true"></div><div id="yt-wrap" style="position:fixed;left:-9999px;top:0;width:480px;height:270px"></div>
 
@@ -28,7 +28,7 @@
     
 
     <main class="main-shell">
-      <header class="midnav"><a class="logo" href="index.html">VELVET</a><nav class="topbar-links"><a data-page-link="home" href="index.html">Home</a><a data-page-link="stations" href="stations.html">Stations</a><a data-page-link="artists" href="artists.html">Artists</a><a data-page-link="library" href="library.html">Library</a><a data-page-link="search" href="search.html">Search</a></nav><button id="audioOpen">My Audio</button><button data-open-create-playlist>+ Playlist</button></header><form class="topbar-search" action="search.html"><input name="q" aria-label="Search music" placeholder="Search songs, artists and stations"></form>
+      <header class="midnav"><a class="logo" href="index.html">VELVET</a><nav class="topbar-links"><a data-page-link="home" href="index.html">Home</a><a data-page-link="stations" href="stations.html">Stations</a><a class="liveLink" href="live.html" aria-label="Live Radio">Live</a><a data-page-link="artists" href="artists.html">Artists</a><a data-page-link="library" href="library.html">Library</a><a data-page-link="search" href="search.html">Search</a></nav><button id="audioOpen">My Audio</button><button data-open-create-playlist>+ Playlist</button></header><form class="topbar-search" action="search.html"><input name="q" aria-label="Search music" placeholder="Search songs, artists and stations"></form>
 
       <div class="content">
         <div id="pageRoot" class="page-stack"></div>
@@ -94,6 +94,7 @@
   <script type="module" src="assets/js/pages/home-page.js"></script>
 </body>
 </html>
+
 
 
 

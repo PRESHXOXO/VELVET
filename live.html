@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090608">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';media-src https://listen.181fm.com;object-src 'none';base-uri 'none'">
+<title>Live Radio · Velvet</title>
+<link rel="manifest" href="/velvet.webmanifest">
+<link rel="icon" href="/assets/velvet.svg">
+<link rel="apple-touch-icon" href="/assets/velvet-180.png">
+<link rel="stylesheet" href="assets/css/live.css">
+<link rel="stylesheet" href="assets/css/live-link.css">
+</head>
+<body>
+<header><a class="wordmark" href="index.html">VELVET</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="stations.html">Stations</a><a class="liveLink" href="live.html" aria-current="page">Live</a><a href="artists.html">Artists</a><a href="library.html">Library</a><a href="search.html">Search</a></nav>
+<button id="shuffle">Surprise me</button></header>
+<main>
+<section class="stage">
+<h1>Live Radio</h1>
+<p>18 stations from 181.FM</p>
+<button id="tune">▶　Play 90’s R&amp;B</button>
+</section>
+<section aria-labelledby="browse">
+<div class="tools"><h2 id="browse">Find your station</h2>
+<input id="query" type="search" aria-label="Search stations" placeholder="Search stations or genres"></div>
+<div id="filters" aria-label="Filter stations"></div>
+<div id="stations"></div>
+<p id="empty" hidden></p>
+</section>
+<section class="more"><h2>Beyond Velvet</h2><p>Listen on the broadcaster’s site in a new tab. Velvet Radio pauses when you leave through these links.</p>
+<div><a href="https://www.kexp.org/" target="_blank" rel="noopener">KEXP ↗<small>Seattle · Alternative</small></a>
+<a href="https://www.wwoz.org/" target="_blank" rel="noopener">WWOZ ↗<small>New Orleans · Jazz &amp; roots</small></a>
+<a href="https://radioparadise.com/" target="_blank" rel="noopener">Radio Paradise ↗<small>Eclectic · Main Mix</small></a></div></section>
+<p class="credit">Live programming and ads come directly from <a href="https://www.181.fm/" target="_blank" rel="noopener">181.FM</a>. <a href="https://www.181.fm/codes" target="_blank" rel="noopener">Add a station to your page ↗</a></p>
+</main>
+<footer hidden>
+<div><strong id="name"></strong><a href="https://www.181.fm/" target="_blank" rel="noopener">181.FM ↗</a><small id="status" role="status"></small></div>
+<audio controls preload="none" aria-label="Live broadcast"></audio>
+<button id="stop" aria-label="Stop radio">×</button>
+</footer>
+<script type="module" src="assets/js/live.js"></script>
+</body></html>
+

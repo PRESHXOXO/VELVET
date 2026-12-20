@@ -1,0 +1,4 @@
+.midnav a.liveLink{color:#ff9eb1}
+.liveLink::before{content:"";display:inline-block;background:#fa164b;width:6px;height:6px;border-radius:50%;margin:0 4px 2px 0}
+@media(min-width:851px) and (max-width:1100px){body.page-velvet .midnav .topbar-links{gap:1.6vw!important}.midnav a,.midnav button{font-size:15px}}
+@media(max-width:380px){.midnav .topbar-links a{font-size:11.5px}.liveLink:before{display:none}}
