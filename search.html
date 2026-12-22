@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Velvet">
   <link rel="stylesheet" href="assets/css/mobile.css">
-  <link rel="stylesheet" href="assets/css/live-link.css"></head>
+  <link rel="stylesheet" href="assets/css/live-link.css"><link rel="stylesheet" href="assets/css/lounge.css"></head>
 <body class="page-velvet page-search">
   <div id="velvetLaunch" aria-hidden="true"></div><div id="yt-wrap" style="position:fixed;left:-9999px;top:0;width:480px;height:270px"></div>
 
@@ -28,7 +28,7 @@
     
 
     <main class="main-shell">
-      <header class="midnav"><a class="logo" href="index.html">VELVET</a><nav class="topbar-links"><a data-page-link="home" href="index.html">Home</a><a data-page-link="stations" href="stations.html">Stations</a><a class="liveLink" href="live.html" aria-label="Live Radio">Live</a><a data-page-link="artists" href="artists.html">Artists</a><a data-page-link="library" href="library.html">Library</a><a data-page-link="search" href="search.html">Search</a></nav><button id="audioOpen">My Audio</button><button data-open-create-playlist>+ Playlist</button></header><form class="topbar-search" action="search.html"><input name="q" aria-label="Search music" placeholder="Search songs, artists and stations"></form>
+      <header class="midnav"><a class="logo" href="index.html">VELVET</a><nav class="topbar-links"><a data-page-link="home" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a data-page-link="stations" href="stations.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2A10 10 0 1 1 11.99 2M16 8L14 14L8 16L10 10Z"/></svg>Discover</a><a class="liveLink" href="live.html" aria-label="Live Radio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5Q-1 12 5 19M19 5Q25 12 19 19M9 8Q5 12 9 16M15 8Q19 12 15 16M12 11V13"/></svg>Live</a><a data-page-link="search" href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3A7 7 0 1 1 9.99 3M15 15L22 22"/></svg>Search</a><a data-page-link="library" href="library.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3V21M10 3V21M15 4L21 21"/></svg>Library</a></nav><button id="audioOpen">My Audio</button><button data-open-create-playlist>+ Playlist</button></header><form class="topbar-search" action="search.html"><input name="q" aria-label="Search music" placeholder="Search songs, artists and stations"></form>
 
       <div class="content">
         <div id="pageRoot" class="page-stack"></div>
@@ -69,7 +69,7 @@
   <div id="createPlaylistModal" class="modal-backdrop">
     <div class="modal">
       <h3>Create playlist</h3>
-      <p>Build a lighter room stack without dragging everything into one huge file.</p>
+      <p>Give your playlist a name. You can add music from Search.</p>
       <input id="createPlaylistName" placeholder="Velvet after dark">
       <div class="modal-actions">
         <button id="createPlaylistClose" class="btn btn-secondary" type="button">Close</button>
@@ -81,7 +81,7 @@
   <div id="addPlaylistModal" class="modal-backdrop">
     <div class="modal">
       <h3>Add to playlist</h3>
-      <p>Choose a room stack for this track.</p>
+      <p>Choose a playlist for this song.</p>
       <div id="addPlaylistList" class="page-stack" style="margin-top:14px"></div>
       <div class="modal-actions">
         <button id="addPlaylistClose" class="btn btn-secondary" type="button">Close</button>
@@ -89,7 +89,7 @@
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <div role="status" id="toast" class="toast"></div>
 
   <script type="module" src="assets/js/pages/search-page.js"></script>
 </body>

@@ -1,3 +1,4 @@
+import {choices} from '../lounge.js';
 import { getSearchResults, getLocalSearchSnapshot, normalizeQuery } from '../core/search.js';
 import { playFromQueue } from '../core/player.js';
 import { createPlaylistFromTracks } from '../core/state.js';
@@ -142,10 +143,12 @@ function renderSearchState(container, results, { loading = false, activeFilter =
   ` : '';
 
   if(!query){
-    container.innerHTML='<section class="instant"><h1>Search</h1><p>Find a song, artist or station.</p>'+queryBanksMarkup+'</section>';
+    container.innerHTML='<section class="instant"><h1>Search</h1><p>Find a song, artist or station.</p>'+queryBanksMarkup+'<h2>Explore Velvet</h2>'+choices()+'</section>';
     return;
   }
   const blocks=[];
+  const best=matches.artists.find(a=>a.name.toLowerCase()===query.toLowerCase());
+  if(showArtists&&best)blocks.push('<a class="air" href="artists.html#artist-'+encodeURIComponent(best.slug)+'">Artist　 ·　'+escapeHtml(best.name)+' ↗</a>');
   if(showCatalog && totalCatalogTracks) blocks.push(`<h2>Songs</h2><div class="song-list">${matches.tracks.map(songRow).join('')}</div>`);
   if(showLive && totalLiveTracks) blocks.push(`<h2>YouTube</h2><div class="song-list">${liveTracks.map(songRow).join('')}</div>`);
   if(showArtists && totalArtists) blocks.push(`<h2>Artists</h2><div class="findActions">${matches.artists.map(a=>`<a href="artists.html#artist-${escapeHtml(a.slug)}">${escapeHtml(a.name)}</a>`).join('')}</div>`);

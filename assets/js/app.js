@@ -1,3 +1,4 @@
+import {install} from './lounge.js';
 import { installAudio } from './features/audio.js';
 import { initPlayer, playFromQueue, refreshPlayer } from './core/player.js';
 import { normalizeQuery } from './core/search.js';
@@ -304,7 +305,7 @@ function updateShellChrome(page) {
 
 function updateActiveNav(page) {
   document.querySelectorAll('[data-page-link]').forEach(link => {
-    link.classList.toggle('active', link.dataset.pageLink === page);
+    link.classList.toggle('active', link.dataset.pageLink === (page==='artists'?'stations':page));
   });
 
   document.querySelectorAll('[data-nav-link]').forEach(link => {
@@ -343,7 +344,9 @@ async function renderRoute(page, { scroll = true } = {}) {
   updateActiveNav(page);
 
   const root = mountRouteRoot(page);
+  if(!root.childElementCount)root.innerHTML='<div class="loadingMusic" role="status">Loading music…</div>';
   await route.render(root);
+  root.querySelector('.loadingMusic')?.remove();
 
   syncLikeButtons();
   refreshPlayer();
@@ -451,7 +454,7 @@ function initSharedRuntime() {
   ensureNanoStylesheet();
   ensureTopbarLinks();
   ensureFloatingPlayerShell();
-  installQueue();
+  installQueue(); install();
   initPlayer(); installAudio();
   initGlobalUi();
   initTopbarSearch();

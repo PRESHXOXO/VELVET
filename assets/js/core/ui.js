@@ -88,7 +88,7 @@ function openAddModal(track){
 
       return playlistPickerCard(playlist, signature, match, previewEntries);
     }).join('')
-    : '<div class="empty">Create a playlist first, then come back to stack tracks.</div>';
+    : '<div class="empty">Create a playlist first, then add songs here.</div>';
 
   list.querySelectorAll('[data-playlist]').forEach(button => {
     button.addEventListener('click', () => {

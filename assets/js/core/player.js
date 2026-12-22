@@ -13,6 +13,19 @@ import {
 let els = {};
 let progressTimer = null;
 let playRequestToken = 0;
+let pendingPlay;
+window.addEventListener('velvet:media-state',({detail:{id,code}})=>{
+  if(!id||id!==state.currentTrack?.videoId||!state.isPlaying)return;
+  if(code===1&&pendingPlay===id){
+    pendingPlay=null;
+    registerTrackPlayback(state.currentTrack);
+    window.dispatchEvent(new Event('velvet:library-changed'));
+  }
+  if(code===0&&!pendingPlay){
+    if(resolveNextQueueIndex(1)<0)pauseDiscovery();
+    else nextTrack();
+  }
+});
 
 function qs(id){
   return document.getElementById(id);
@@ -330,7 +343,7 @@ export async function playTrack(track, queue = null, index = 0){
   state.currentTrack = track;
   state.isPlaying = true;
   syncPlayback();
-  registerTrackPlayback(track);
+  pendingPlay=track.videoId;
   renderBar();
   stopProgress();
 
@@ -348,6 +361,7 @@ export async function playTrack(track, queue = null, index = 0){
     window.dispatchEvent(new CustomEvent('velvet:library-changed'));
   } catch (_err) {
     if (requestToken === playRequestToken) {
+      toast("Could not load audio. Try Next.");
       document.documentElement.classList.remove("watching"); state.isPlaying = false;
       syncPlayback();
       renderBar();

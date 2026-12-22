@@ -119,7 +119,7 @@ export async function renderStationsPage(container) {
   const oldLeft = container.querySelector('.dial')?.scrollLeft || 0;
   container.innerHTML = `
     <section class="radio">
-      <div class="dialHead"><h1>Stations</h1>
+      <div class="choices"><a href="artists.html">Browse artists ↗</a><a href="index.html#moods">Mood mixes</a></div><div class="dialHead"><h1>Stations</h1>
         <button aria-label="Previous stations" id="dialBack">‹</button>
         <button aria-label="More stations" id="dialNext">›</button>
       </div>

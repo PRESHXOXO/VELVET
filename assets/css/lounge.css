@@ -1,0 +1,75 @@
+nav a svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;display:none}
+.collection,#lounge,.choices,.welcome,.silks,.songline{font:16px/1.5 "Segoe UI",sans-serif;color:#fff7ed}
+.collection{width:min(100%,850px);margin:auto;padding:24px 0 180px}
+.collection h1,#lounge h2{font:italic 400 clamp(38px,6vw,72px)/1 Georgia;margin:16px 0;letter-spacing:-.05em}
+.collection p,#lounge p,.songline small{color:#d7c5ca;display:block;margin:6px 0 14px}
+.collection section{border-top:1px solid #ffffff24;padding:24px 0}
+.collection section>img{width:96px;border-radius:10px}
+.collection h2,.instant h2{font:600 22px "Segoe UI";margin:12px 0;overflow-wrap:anywhere}
+.collection label{display:grid;gap:8px;color:#ffb3bf;margin-bottom:18px}
+.choices,.transport,.welcome{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0 28px}
+body .choices :is(a,button),#lounge button,.welcome button,.air,.moreArtist{display:inline-block;border:1px solid #ffffff35;background:#24191f;color:#fff3ed;text-decoration:none;border-radius:28px;padding:12px 18px;font:600 15px "Segoe UI";cursor:pointer}
+#lounge button[aria-pressed=true],#newList,.transport button:nth-child(2),body .choices a:hover,.welcome button:hover{background:#ae0c35}
+.welcome{justify-content:space-between;color:#edc1c6}
+.songline{display:flex;align-items:center;border-bottom:1px solid #ffffff15}
+.songline button{background:none;color:inherit;border:0;cursor:pointer;padding:10px 6px;min-width:40px;min-height:44px;font:inherit}
+.songline button:first-child{flex:1;min-width:0;display:flex;gap:12px;text-align:left;align-items:center;overflow-wrap:anywhere}
+.songline img{width:48px;height:48px;object-fit:cover;border-radius:6px}
+.songline small{margin:0}
+.silks{display:flex;overflow-x:auto;gap:16px;scrollbar-width:thin;scroll-snap-type:x proximity;padding-bottom:12px}
+.silks button{flex:none;scroll-snap-align:start;width:clamp(175px,20vw,290px);aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;align-items:start;text-align:left;border:1px solid #ffffff20;border-radius:14px;color:ivory;padding:18px;font:italic 30px/1 Georgia;background:radial-gradient(ellipse at 95% 5%,hsl(var(--h) 56% 51%),transparent 56%),linear-gradient(145deg,#160610,hsl(var(--h) 70% 19%),#120610);cursor:pointer}
+.silks small,.silks span{font:600 13px "Segoe UI"}
+.silks small{letter-spacing:.13em;font-size:11px}
+body .midhome .tile{min-width:0;position:relative}
+body .midhome .tile button:first-child{width:100%;grid-template-columns:100%}
+body .midhome .tile img{aspect-ratio:1;transition:filter .25s}
+body .midhome .tile button:last-child{position:absolute;right:5px;top:5px;color:white;background:#100910d9;border-radius:50%;width:38px;height:38px;display:grid;place-content:center}
+.air{background:linear-gradient(115deg,#260917,#720b28);padding:24px;width:100%;border-radius:14px}
+#lounge{width:min(100%,560px);max-height:92dvh;overflow:auto;margin:auto;border:1px solid #ffffff28;border-radius:22px;padding:24px;background:radial-gradient(ellipse at top right,#571427,transparent 60%),#100c10;color:ivory;overflow-wrap:anywhere}
+#lounge::backdrop{background:#000b;backdrop-filter:blur(12px)}
+#lounge h2{font-size:36px}
+#lounge .done{float:right}
+#lounge>button:not(.done){width:100%;margin:4px 0}
+#lounge .jacket{width:min(100%,36vh);aspect-ratio:1;object-fit:cover;display:block;margin:24px auto;border-radius:12px;box-shadow:0 18px 40px #0007}
+#lounge h3{font-size:24px;margin:0}
+#lounge input{width:100%;accent-color:#fa5374}
+#lounge .transport{justify-content:center;gap:6px}
+#lounge .transport button{padding:12px}
+#playerBar .player-meta{cursor:pointer}
+#playerBar #quickLike{display:block;background:none;border:0;color:#ffacc0;font-size:23px;cursor:pointer;padding:4px}
+#silkProgress{position:absolute;top:0;left:0;background:#fc5177;height:3px;width:0;pointer-events:none}
+.loadingMusic{background:linear-gradient(110deg,#160d10,#431323,#160d10);border-radius:16px;padding:40px;color:ivory}
+body :focus-visible{outline:2px solid #ff9fb1!important;outline-offset:2px}
+@media(max-width:850px){
+body nav a svg{display:block}
+body.page-velvet .midnav .topbar-links a,body nav[aria-label=Main] a{display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3px;font-size:12px!important;min-height:46px}
+body.page-velvet #playerBar .player-controls{gap:3px!important}
+body.page-velvet #playerBar .player-meta{min-width:0!important;flex:1}
+body.page-velvet #playerBar .player-center{flex:none!important;width:auto!important}
+body .midhome h1{font-size:clamp(36px,10vw,72px)}
+#lounge{padding:16px}
+}
+@media(max-width:380px){#playerBar #playerPrev{display:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#velvetLaunch{display:none!important}}
+
+#lounge{color-scheme:dark;scrollbar-width:thin}
+#lounge .lyric{font:italic 22px Georgia;color:#ffc6ce;margin:12px 0}
+#musicStatus:not(:empty),body #toast.show{position:fixed!important;left:50%!important;bottom:calc(160px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;z-index:500!important;background:#280e19;border:1px solid #a76274;color:white;border-radius:20px;padding:10px 18px;width:max-content;max-width:90vw;text-align:center}
+body:has(#musicStatus:not(:empty)) #toast.show{visibility:hidden}
+#playerBar .sounding .player-art{box-shadow:0 0 10px #f13963;animation:pulseVelvet 1.8s ease infinite alternate}
+@keyframes pulseVelvet{to{box-shadow:0 0 2px #f13963}}
+body .midhome .tile button:first-child{overflow:hidden;border-radius:10px}
+body .midhome .tile img,#lounge img.jacket{clip-path:inset(13% 0 round 8px);margin-block:-12% -9%}
+#lounge img.jacket{margin:8px auto;clip-path:inset(13% 0 round 12px)}
+body .midhome .tile button:hover img{filter:brightness(1.15)}
+body .midhome .tile{padding-top:0}
+@media(max-width:850px){body.page-velvet .midnav #audioOpen,body.page-velvet .midnav [data-open-create-playlist]{display:none!important}}
+
+@media(min-width:851px){#playerBar #quickLike{display:none!important}}
+.collection label{position:relative;width:max-content;padding:8px 16px;border:1px solid #ffffff30;border-radius:20px;cursor:pointer}
+.collection label input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.collection label:focus-within{outline:2px solid pink}
+body #createPlaylistClose,body #addPlaylistClose{color:ivory!important;opacity:1!important}
+.silks{scrollbar-color:#613443 transparent}
+#lounge a{display:block;padding:12px;text-align:center;color:#ffc4d1}
+@media(max-width:600px){#lounge{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;padding:24px 18px 44px}}

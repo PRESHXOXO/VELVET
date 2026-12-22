@@ -94,8 +94,11 @@ export async function ensurePlayer() {
             resolve(yt);
             if (playerReadyResolver) playerReadyResolver(yt);
           },
-          onError: () => {
-            window.dispatchEvent(new Event('velvet:unavailable'));
+          onStateChange: e => {
+            window.dispatchEvent(new CustomEvent('velvet:media-state',{detail:{id:e.target.getVideoData()?.video_id,code:e.data}}));
+          },
+          onError: e => {
+            window.dispatchEvent(new CustomEvent('velvet:unavailable',{detail:e.data}));
           },
           onAutoplayBlocked: () => {
             window.dispatchEvent(new Event('velvet:play-blocked'));

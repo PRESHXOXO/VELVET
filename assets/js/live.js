@@ -53,7 +53,7 @@ function render(){
     item.classList.toggle('on',on);
     item.innerHTML=`<button class="station" aria-label="${on?'Pause':'Play'} ${s.name}">
       <span class="record" aria-hidden="true"><span>${on?'Ⅱ':'▶'}</span></span>
-      <span><strong>${s.name}</strong><small>${s.genre}</small></span>
+      <span><strong>${s.name}</strong><small>${on?"● LIVE · ":""}${s.genre}</small></span>
     </button><button class="heart" aria-label="Favorite ${s.name}" aria-pressed="${liked}">${liked?'♥':'♡'}</button>`;
     item.style.setProperty('--tone',String([349,24,202,275,169,222,338,40,277,19,314,197,355,36,231,190,42,328][s.i]));
     item.firstElementChild.onclick=()=>choose(s);
@@ -66,6 +66,7 @@ function render(){
   $('tune').textContent=current===stations[0]&&!audio.paused?'Ⅱ　Pause 90’s R&B':'▶　Play 90’s R&B';
 }
 function choose(s){
+  if(!s)return;
   if(current===s&&!audio.paused){audio.pause();return}
   current=s;
   const token=++attempt;
