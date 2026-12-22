@@ -73,3 +73,5 @@ body #createPlaylistClose,body #addPlaylistClose{color:ivory!important;opacity:1
 .silks{scrollbar-color:#613443 transparent}
 #lounge a{display:block;padding:12px;text-align:center;color:#ffc4d1}
 @media(max-width:600px){#lounge{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;padding:24px 18px 44px}}
+
+#musicStatus a{color:#ffb9c7;text-decoration:underline}

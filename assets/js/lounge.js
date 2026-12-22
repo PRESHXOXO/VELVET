@@ -99,11 +99,11 @@ export function install(){
  function notice(msg){clearTimeout(dismiss);problem=msg;status.textContent=msg;if(msg) dismiss=setTimeout(()=>status.textContent='',5500)}
  window.addEventListener('velvet:media-state',e=>{
   if(e.detail.id!==state.currentTrack?.videoId)return;
-  notice(e.detail.code===3?'Buffering…':'');
+  if(e.detail.code===3)notice('Buffering…');else if(e.detail.code===1)notice('');
   meta.classList.toggle('sounding',e.detail.code===1);
  });
  window.addEventListener('velvet:discovery',()=>notice(''));
- window.addEventListener('velvet:unavailable',e=>notice('Playback unavailable ('+e.detail+') · Try Next'));
+ window.addEventListener('velvet:unavailable',()=>{notice('Unavailable · Try Next or ');const link=document.createElement('a');link.href='https://www.youtube.com/watch?v='+encodeURIComponent(state.currentTrack?.videoId||'');link.textContent='open YouTube ↗';link.target='_blank';link.rel='noopener';status.append(link)});
  window.addEventListener('velvet:play-blocked',()=>notice('Tap Play to resume'));
  status.onclick=()=>notice('');
  document.addEventListener('load',e=>{
@@ -120,9 +120,12 @@ export function install(){
  like.onclick=()=>{if(state.currentTrack)toggleLike(state.currentTrack);window.dispatchEvent(new Event("velvet:library-changed"))};
  document.querySelector('#queueToggle').before(like);
  const line=document.createElement('div');line.dataset.playerProgressFill='';line.id='silkProgress';meta.parentElement.append(line);
- setInterval(()=>{
+ function syncControls(){
  const t=state.currentTrack;like.textContent=t&&isLiked(t.videoId)?'♥':'♡';
  const hero=document.querySelector('.feature button');
  if(hero)hero.textContent=state.isPlaying&&t?'Ⅱ　Pause':'▶　Play mix';
- },500);
+ }
+ window.addEventListener('velvet:playback-changed',syncControls);
+ window.addEventListener('velvet:library-changed',syncControls);
+ syncControls();
 }
