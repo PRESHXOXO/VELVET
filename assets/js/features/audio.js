@@ -118,8 +118,10 @@ export function installAudio(){
     audio.pause();bar.hidden=true;controls(false);display();save();
   }
   window.addEventListener('velvet:discovery',release);
+  window.addEventListener('velvet:radio',release);
   function play(){
     if(!current())return;
+    window.dispatchEvent(new Event("velvet:local-play"));
     pauseDiscovery(); try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch{}
     bar.hidden=false;controls(true);
     note.textContent='';

@@ -75,3 +75,27 @@ body #createPlaylistClose,body #addPlaylistClose{color:ivory!important;opacity:1
 @media(max-width:600px){#lounge{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;padding:24px 18px 44px}}
 
 #musicStatus a{color:#ffb9c7;text-decoration:underline}
+
+#radioDock[hidden],html.radioActive body #playerBar.visible{display:none!important}
+#radioDock,#radioPicker{background:linear-gradient(110deg,#35101d,#130d11 68%);color:#fff7eb;border:1px solid #ffffff22;font:16px "Segoe UI",sans-serif}
+#radioDock{position:fixed;bottom:var(--dock,0px);left:0;right:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 4vw;z-index:90;box-shadow:0 -10px 25px #0005}
+#radioDock button,#radioPicker button,.discoverNote button{font:600 16px "Segoe UI";color:inherit;border:0;background:none;min-width:42px;min-height:44px;cursor:pointer;padding:6px}
+#radioDock .tuner{flex:1;text-align:left;max-width:640px}
+#radioDock small{display:block;color:#ffbcca;font-size:13px}
+#radioDock .toggle{background:ivory;color:#280514;border-radius:24px;padding:8px 17px}
+#radioDock button[aria-label]:not(.tuner){font-size:26px}
+#radioDock input{accent-color:#fc547b}
+#radioPicker{margin:auto;width:min(92vw,460px);border-radius:22px;padding:22px;max-height:80dvh;color-scheme:dark}
+#radioPicker::backdrop{background:#000b;backdrop-filter:blur(10px)}
+#radioPicker h2{font:italic 36px Georgia;margin:4px 0 10px}
+#radioPicker p{font:14px "Segoe UI";letter-spacing:0;color:#f4bcca;margin:12px 0}
+#radioPicker button:not(.closeRadio){display:block;width:100%;text-align:left;border-top:1px solid #ffffff26;padding:13px 0}
+#radioPicker button:hover{color:#ff9bb1}
+.closeRadio{float:right}
+.radioActions{display:flex;gap:10px}
+body .midhome .feature .radioActions button{padding:13px 21px}
+body .midhome .feature button[data-tuner]{background:#1d101acc;border:1px solid #fff6}
+.discoverNote{color:#deced4;font:15px/1.5 "Segoe UI";margin-top:-10px}
+.discoverNote button{color:#ffa3b5;padding-left:0}
+html.watching #yt-wrap{position:fixed!important;left:auto!important;right:12px!important;top:auto!important;bottom:calc(124px + var(--dock,0px));width:min(94vw,360px)!important;height:204px!important;z-index:75}
+@media(max-width:850px){#radioDock{padding:7px 12px;gap:2px}#radioDock input{display:none}body .midhome .feature .radioActions button{font-size:15px;padding:12px 16px}}

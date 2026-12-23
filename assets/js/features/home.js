@@ -1,5 +1,6 @@
+import {bindRadio} from '../radio.js';
 import {state,refreshLibraryState} from '../core/state.js';
-import {playFromQueue,togglePlay} from '../core/player.js';
+import {playFromQueue} from '../core/player.js';
 import {catalogTracks,stations,getStationTracks} from '../core/catalog.js';
 import {escapeHtml as esc,getTrackArtwork} from '../ui/templates.js';
 import {menu,mixes,tracks,preferences,profile,search} from '../lounge.js';
@@ -12,13 +13,15 @@ export function mountHomePage(root){
  const artists=new Set([...picks,...state.liked.map(t=>t.artist),...state.recent.slice(0,5).map(t=>t.artist)]);
  const made=[...new Map([...catalogTracks.filter(t=>artists.has(t.artist)),...selected].map(t=>[t.videoId,t])).values()];
  const day=Math.floor(Date.now()/86400000);
- const feature=[0,2,7][day%3];
+
  const hour=new Date().getHours();
  const spot=catalogTracks[day%catalogTracks.length];
- root.innerHTML=`<div class="midhome"><div class="feature"><h1>${mixes[feature]}</h1><p>VELVET RADIO</p><span>${['Slow jams and late-night R&B','','Smooth sounds for a softer mood','','','','','Neo-soul and mellow classics'][feature]}</span><button>▶　Play mix</button></div>
+ root.innerHTML=`<div class="midhome"><div class="feature"><h1>Velvet Radio</h1><p>LIVE · 181.FM</p><span>Keep listening when you switch tabs.</span><div class="radioActions"><button data-broadcast>▶　Play radio</button><button data-tuner>Stations</button></div></div>
  <div class="welcome">Good ${hour<12?'morning':hour<18?'afternoon':'evening'}<button>${picks.length?'Edit taste':'Make it yours'} ↗</button></div></div>`;
  const box=root.firstChild;
- box.querySelector('.feature button').onclick=()=>state.isPlaying?togglePlay():playFromQueue(tracks(feature),0);
+ bindRadio(box.querySelector('[data-broadcast]'));
+ box.querySelector('.welcome').insertAdjacentHTML('afterend','<div class="discoverNote"><button id="ownSongs">My Audio</button> for your own background queue · YouTube selections pause outside Velvet.</div>');
+ box.querySelector('#ownSongs').onclick=()=>document.querySelector('#audioOpen').click();
  box.querySelector('.welcome button').onclick=()=>preferences(render);
  function shelf(name,list){
  if(!list.length)return;
@@ -28,7 +31,7 @@ export function mountHomePage(root){
  }
  shelf('Jump back in',state.recent);
  shelf(made.length?'Made for you':'Velvet picks',made.length?made:catalogTracks);
- box.insertAdjacentHTML('beforeend',`<section><h2>What’s your mood?</h2><div class="silks" id="moods">${mixes.map((m,i)=>`<button style="--h:${[346,12,294,32,206,331,17,27,264,354][i]}" aria-label="Play ${m}"><small>VELVET　 /　0${i}</small>${m}<span>${['Late night','Intimate','Unwind','Slow morning','On the road','In your feelings','Party','Neo-soul','Y2K','Confidence'][i]}　▶</span></button>`).join('')}</div></section>
+ box.insertAdjacentHTML('beforeend',`<section><h2>YouTube mixes</h2><div class="silks" id="moods">${mixes.map((m,i)=>`<button style="--h:${[346,12,294,32,206,331,17,27,264,354][i]}" aria-label="Play ${m}"><small>VELVET　 /　0${i}</small>${m}<span>${['Late night','Intimate','Unwind','Slow morning','On the road','In your feelings','Party','Neo-soul','Y2K','Confidence'][i]}　▶</span></button>`).join('')}</div></section>
  <a class="air" href="live.html">●　On air now　 ·　 Live radio ↗</a>`);
  if(location.hash==='#moods')requestAnimationFrame(()=>box.querySelector('.silks').scrollIntoView({block:'center'}));
  box.querySelectorAll('.silks button').forEach((b,i)=>b.onclick=()=>playFromQueue(tracks(i),0));

@@ -1,3 +1,4 @@
+import {installRadio} from './radio.js';
 import {install} from './lounge.js';
 import { installAudio } from './features/audio.js';
 import { initPlayer, playFromQueue, refreshPlayer } from './core/player.js';
@@ -414,7 +415,7 @@ function initTopbarSearch() {
 
 function initInternalRouting() {
   document.addEventListener('click', event => {
-    if (!isPlainLeftClick(event)) return;
+    if (event.defaultPrevented || !isPlainLeftClick(event)) return;
 
     const anchor = event.target.closest('a[href]');
     if (!anchor || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
@@ -455,7 +456,7 @@ function initSharedRuntime() {
   ensureTopbarLinks();
   ensureFloatingPlayerShell();
   installQueue(); install();
-  initPlayer(); installAudio();
+  initPlayer(); installAudio(); installRadio();
   initGlobalUi();
   initTopbarSearch();
   initInternalRouting();

@@ -122,8 +122,7 @@ export function install(){
  const line=document.createElement('div');line.dataset.playerProgressFill='';line.id='silkProgress';meta.parentElement.append(line);
  function syncControls(){
  const t=state.currentTrack;like.textContent=t&&isLiked(t.videoId)?'♥':'♡';
- const hero=document.querySelector('.feature button');
- if(hero)hero.textContent=state.isPlaying&&t?'Ⅱ　Pause':'▶　Play mix';
+
  }
  window.addEventListener('velvet:playback-changed',syncControls);
  window.addEventListener('velvet:library-changed',syncControls);

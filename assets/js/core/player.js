@@ -484,6 +484,7 @@ window.addEventListener('pagehide',pauseDiscovery);
 
 
 function showPlaybackProblem(message){
+  document.documentElement.classList.remove("watching");
   if(!state.isPlaying)return;
   ++playRequestToken;
   stopProgress();
